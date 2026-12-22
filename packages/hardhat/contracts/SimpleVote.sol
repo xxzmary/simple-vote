@@ -27,7 +27,6 @@ contract SimpleVote {
         return (yesVotes, noVotes);
     }
 
-    // Функция чтения: проверить, проголосовал ли адрес
     function hasAddressVoted(address addr) external view returns (bool) {
         return hasVoted[addr];
     }

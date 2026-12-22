@@ -18,7 +18,6 @@ describe("SimpleVote", function () {
     await simpleVote.waitForDeployment();
   });
 
-  // Тест 1: проверка функции записи
   it("Should increment yesVotes when voting support=true", async function () {
     await simpleVote.connect(addr1).vote(true);
     const [yes, no] = await simpleVote.getVotes();
@@ -26,13 +25,11 @@ describe("SimpleVote", function () {
     expect(no).to.equal(0);
   });
 
-  // Тест 2: проверка испускания события
   it("Should emit Voted event", async function () {
     const tx = await simpleVote.connect(addr1).vote(true);
     await expect(tx).to.emit(simpleVote, "Voted");
   });
 
-  // Тест 3: проверка require (повторное голосование)
   it("Should revert when same address votes twice", async function () {
     await simpleVote.connect(addr1).vote(true);
     await expect(simpleVote.connect(addr1).vote(false)).to.be.revert(ethers);
